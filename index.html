@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5E1224">
+<title>تحضير العمال – BAK</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="تحضير BAK">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link id="basecss" rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap" id="v"><div class="msg">جارٍ التحميل…</div></div>
+<div id="ov" hidden></div>
+<div id="cam" hidden></div>
+<div id="toast" role="status" hidden></div>
+<input class="hid" type="file" id="pick" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true">
+<script src="config.js"></script>
+<script src="version.js"></script>
+<script src="lib/supabase.js"></script>
+<script src="lib/jsQR.js"></script>
+<script src="lib/qrious.min.js"></script>
+<script src="lib/jspdf.umd.min.js"></script>
+<script src="lib/xlsx.full.min.js"></script>
+<script src="boot.js"></script>
+<script>if ('serviceWorker' in navigator && location.protocol === 'https:' && !(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) navigator.serviceWorker.register('sw.js').catch(function () { });</script>
+</body>
+</html>
