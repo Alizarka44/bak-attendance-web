@@ -12,15 +12,27 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="تحضير BAK">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- font loads in the background so a slow or blocked Google Fonts never stops the app -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link id="basecss" rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap" id="v"><div class="msg">جارٍ التحميل…</div></div>
+<div class="wrap" id="v"><div class="msg" id="bootmsg">جارٍ التحميل…</div></div>
 <div id="ov" hidden></div>
 <div id="cam" hidden></div>
 <div id="toast" role="status" hidden></div>
 <input class="hid" type="file" id="pick" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true">
+<script>
+/* If the app has not started after 20 seconds, say so and offer a clean reload instead of waiting forever. */
+window.__bootErr = [];
+addEventListener('error', function (e) { var t = e.target; window.__bootErr.push(t && t.src ? 'load: ' + t.src.split('/').pop() : (e.message || 'error')); }, true);
+setTimeout(function () {
+  var m = document.getElementById('bootmsg'); if (!m) return;
+  var why = window.__bootErr.slice(0, 3).join(' | ') || (window.supabase ? 'app' : 'lib');
+  m.innerHTML = 'لم يكتمل التحميل. تحقق من الإنترنت ثم اضغط إعادة التحميل.<br>Loading did not finish. Check the internet and reload.<div style="direction:ltr;font-size:12px;color:#888;margin-top:8px">' + why.replace(/</g, '&lt;') + '</div><button style="margin-top:14px;padding:12px 22px;border:0;border-radius:12px;background:#C8102E;color:#fff;font-size:17px" onclick="try{localStorage.removeItem(\'bak_bundle\');localStorage.removeItem(\'bak_boot_pending\')}catch(e){};(navigator.serviceWorker?navigator.serviceWorker.getRegistrations():Promise.resolve([])).then(function(r){r.forEach(function(x){x.unregister()});location.reload()})">إعادة التحميل · Reload</button>';
+}, 20000);
+</script>
 <script src="config.js"></script>
 <script src="version.js"></script>
 <script src="lib/supabase.js"></script>
